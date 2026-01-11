@@ -1,0 +1,141 @@
+/* Global Styles */
+body {
+  font-family: system-ui, sans-serif;
+  background-color: #111;
+  color: white;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar */
+nav {
+  padding: 1rem;
+  background-color: #222;
+}
+
+nav h2 a {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Headings */
+h1 {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Filters and Add Movie Form */
+.filter,
+.add-movie {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.filter input,
+.add-movie input {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 150px;
+}
+
+.add-movie button {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  background-color: #646cff;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-movie button:hover {
+  background-color: #535bf2;
+}
+
+/* Movie List Grid */
+.movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+  padding: 1rem;
+}
+
+/* Movie Card */
+.movie-card {
+  width: 200px;
+  height: 350px;                  /* fixed total height */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* distribute image & text */
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.7);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #646cff;
+}
+
+/* Fixed container for image */
+.movie-card .image-container {
+  width: 200px;
+  height: 300px;       /* fixed container height */
+  overflow: hidden;
+}
+
+.movie-card .image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;    /* crop and fill container */
+  display: block;
+}
+
+/* Card Info */
+.movie-card .card-info {
+  padding: 0.25rem 0;
+  width: 100%;
+}
+
+.movie-card .card-info h3,
+.movie-card .card-info strong {
+  margin: 0.25rem 0;
+}
+
+/* Movie Detail Page */
+.movie-detail {
+  text-align: center;
+  padding: 2rem;
+}
+
+.movie-detail iframe {
+  margin-top: 1rem;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  .filter input,
+  .add-movie input {
+    width: 100px;
+  }
+
+  .movie-card {
+    width: 150px;
+    height: 275px;
+  }
+
+  .movie-card .image-container {
+    height: 225px;
+  }
+}
