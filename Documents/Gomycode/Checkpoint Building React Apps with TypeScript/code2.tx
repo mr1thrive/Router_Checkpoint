@@ -1,0 +1,36 @@
+import React, { Component } from 'react';
+
+// Step 2: Define an interface for the component state
+interface CounterState {
+  count: number; // the counter value
+}
+
+// Step 3: Since we have no props, we can use an empty object {}
+class Counter extends Component<{}, CounterState> {
+
+  // Step 4: Initialize the state with type safety
+  state: CounterState = {
+    count: 0
+  };
+
+  // Step 4: Define the increment method
+  // Using an arrow function ensures 'this' points to the class instance
+  increment = (): void => {
+    // Step 4: TypeScript infers setState type from CounterState
+    this.setState({ count: this.state.count + 1 });
+  };
+
+  // Step 5: render method must return React.ReactNode (JSX)
+  render(): React.ReactNode {
+    return (
+      <div>
+        {/* Display the current count */}
+        <p>Count: {this.state.count}</p>
+        {/* Button triggers the increment method */}
+        <button onClick={this.increment}>Increment</button>
+      </div>
+    );
+  }
+}
+
+export default Counter;
